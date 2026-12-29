@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CÚBIKO · Impresiones 3D personalizadas</title>
+<title>CÚBIKO · Impresiones 3D personalizadas en España</title>
+<meta name="description" content="Impresión 3D en España: comederos personalizados, decoración, organización, sellos tipo lacre y piezas a medida. Envío a toda España.">
+<link rel="canonical" href="https://3dcubiko.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CÚBIKO · Impresiones 3D personalizadas">
+<meta property="og:description" content="Piezas impresas en 3D listas para pedir por WhatsApp, con envío a toda España.">
+<meta property="og:url" content="https://3dcubiko.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -936,6 +942,8 @@
               <li><a href="#productos" data-tema="letras-originales">🔤 Letras originales</a></li>
               <li><a href="#productos" data-tema="dia-madre">💐 Día de la madre</a></li>
               <li><a href="#productos" data-tema="dia-padre">👔 Día del padre</a></li>
+              <li><a href="#productos" data-tema="juguetes">🧸 Juguetes</a></li>
+              <li><a href="#productos" data-tema="organizacion">🗂️ Organización</a></li>
             </ul>
           </details>
         </li>
@@ -1030,6 +1038,8 @@
       <button class="tema-pill" data-tema="letras-originales">🔤 Letras originales</button>
       <button class="tema-pill" data-tema="dia-madre">💐 Día de la madre</button>
       <button class="tema-pill" data-tema="dia-padre">👔 Día del padre</button>
+      <button class="tema-pill" data-tema="juguetes">🧸 Juguetes</button>
+      <button class="tema-pill" data-tema="organizacion">🗂️ Organización</button>
     </div>
     <p class="temas-titulo-activo" id="temasTitulo">Mostrando: <b>todos los productos</b></p>
     <div class="grid-productos" id="gridProductos">
@@ -1142,31 +1152,34 @@
   </div>
 </footer>
 <script>
-  /* =====================================================================
-     CONFIGURACIÓN: pega aquí los 2 enlaces CSV de tu Google Sheets
-     (Archivo → Compartir → Publicar en la web → elegir pestaña → CSV)
-     Si los dejas vacíos, la web muestra el catálogo de ejemplo de abajo.
-     ===================================================================== */
-  const SHEET_PRODUCTOS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSHnri0gomWugCfI_atPt73JJyhNHMYGXRf0WVLHMbb0Naq680KQeI2UVZ_UuvvdOVwiFrIx24iMtv5/pub?gid=647082484&single=true&output=csv';   // pestaña "Productos"
-  const SHEET_COLORES_URL   = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSHnri0gomWugCfI_atPt73JJyhNHMYGXRf0WVLHMbb0Naq680KQeI2UVZ_UuvvdOVwiFrIx24iMtv5/pub?gid=1449150749&single=true&output=csv';   // pestaña "Colores"
+  /* ---------- Catálogo estático (sin Google Sheets) ---------- */
   const WHATSAPP_NUMERO     = '34639110097';
-
-  /* ---------- Catálogo de ejemplo (solo si no hay enlaces de Sheets) ---------- */
-  const BLOB = 'https://github.com/CUBIKO3D/CUBIKO/blob/main/images/';
-  const FALLBACK_PRODUCTOS = [
-    {id:'copos-nieve', nombre:'Copos de Nieve', descripcion:'Pequeño detalle con acabado suave. Perfecto para decorar el árbol o regalar.', precio:'1', texto_precio:'1,00€/copo', badge:'A medida', categorias:'navidad, decoracion-hogar', imagen:''},
-    {id:'letras', nombre:'Letras con tu nombre', descripcion:'Set de letras 3D en colores pastel a juego. Ideales para decorar o regalar.', precio:'2.5', texto_precio:'desde 2,50€/letra', badge:'Más pedido', categorias:'letras-originales, regalos-originales, decoracion-hogar, cumpleanos, bodas, bautizos, comuniones, aniversario, dia-madre, dia-padre', imagen:''},
-    {id:'a-medida', nombre:'Pieza a tu medida', descripcion:'¿Tienes una idea propia? Envíanos el diseño o descríbelo y lo imprimimos.', precio:'', texto_precio:'consultar', badge:'A medida', categorias:'todas', imagen:''}
+  const PRODUCTOS = [
+    {id:"mesa-auxiliar-escultorica", nombre:"Mesa auxiliar escultórica", descripcion:"Mesa auxiliar de formas suaves y escultóricas en tono crema, perfecta como mesilla o rincón decorativo.", precio:"", texto_precio:"consultar", badge:"Nuevo", categorias:"decoracion-hogar, regalos-originales", imagen:"images/mesa-auxiliar-escultorica.jpg"},
+    {id:"caja-organizadora-acanalada", nombre:"Caja organizadora acanalada", descripcion:"Caja ovalada con tapa, compartimentos interiores y acabado acanalado para joyas, llaves y pequeños tesoros.", precio:"", texto_precio:"consultar", badge:"Nuevo", categorias:"decoracion-hogar, organizacion, regalos-originales", imagen:"images/caja-organizadora-verde.jpg"},
+    {id:"comedero-personalizado-mascotas", nombre:"Comedero personalizado para mascotas", descripcion:"Comedero con el nombre de tu mascota en relieve y cuenco de acero. Elige color: azul, rosa o blanco y negro.", precio:"", texto_precio:"consultar", badge:"Nuevo", categorias:"mascotas, regalos-originales", imagen:"images/comedero-mascota-azul.jpg"},
+    {id:"pasador-de-colores", nombre:"Pasador de colores", descripcion:"Cerrojo pasador impreso en 3D en 12 colores para puertas, cajones y proyectos. Elige tu color favorito.", precio:"", texto_precio:"consultar", badge:"Nuevo", categorias:"decoracion-hogar, organizacion", imagen:"images/pasador-colores.jpg"},
+    {id:"planeador-nyx-falcon", nombre:"Planeador NYX Falcon", descripcion:"Planeador ligero impreso en 3D con forma de halcón, listo para volar en el parque. Diversión para niños y mayores.", precio:"", texto_precio:"consultar", badge:"Nuevo", categorias:"juguetes, regalos-originales", imagen:"images/planeador-nyx-falcon.jpg"},
+    {id:"sello-lacre-iniciales", nombre:"Sello tipo lacre con iniciales", descripcion:"Sello decorativo tipo lacre con tus iniciales o la letra que elijas, ideal para invitaciones y detalles de boda.", precio:"", texto_precio:"consultar", badge:"Nuevo", categorias:"bodas, regalos-originales, letras-originales, momentos-especiales", imagen:"images/sello-lacre-iniciales.jpg"},
+    {id:"organizador-bano-dos-alturas", nombre:"Organizador de baño de dos alturas", descripcion:"Organizador de dos bandejas acanaladas con asa para cosméticos, jabones y toallas. Orden bonito en baño o cocina.", precio:"", texto_precio:"consultar", badge:"Nuevo", categorias:"decoracion-hogar, organizacion, cocina", imagen:"images/organizador-bano-dos-alturas.jpg"},
+    {id:"copos-nieve", nombre:"Copos de Nieve", descripcion:"Pequeño detalle con acabado suave. Perfecto para decorar el árbol o regalar.", precio:"1", texto_precio:"1,00€/copo", badge:"A medida", categorias:"navidad, decoracion-hogar", imagen:""},
+    {id:"letras", nombre:"Letras con tu nombre", descripcion:"Set de letras 3D en colores pastel a juego. Ideales para decorar o regalar.", precio:"2.5", texto_precio:"desde 2,50€/letra", badge:"Más pedido", categorias:"letras-originales, regalos-originales, decoracion-hogar, cumpleanos, bodas, bautizos, comuniones, aniversario, dia-madre, dia-padre", imagen:""},
+    {id:"a-medida", nombre:"Pieza a tu medida", descripcion:"¿Tienes una idea propia? Envíanos el diseño o descríbelo y lo imprimimos.", precio:"", texto_precio:"consultar", badge:"A medida", categorias:"todas", imagen:""}
   ];
-  const FALLBACK_COLORES = [
-    {producto:'copos-nieve', color:'Nº1', hex:'#FFFFFF', imagen:BLOB+'0AFF9056-3E22-4B98-95D2-30F4A103D1A8%20en%20taman%CC%83o%20mediano.jpeg?raw=true'},
-    {producto:'copos-nieve', color:'Nº2', hex:'#FFFFFF', imagen:BLOB+'4CF828A1-4B9B-4D8C-9903-D73A1047C8FA%20en%20taman%CC%83o%20mediano.jpeg?raw=true'},
-    {producto:'copos-nieve', color:'Nº3', hex:'#FFFFFF', imagen:BLOB+'CA9E126B-26D3-4393-8287-FF71F121809B%20en%20taman%CC%83o%20mediano.jpeg?raw=true'},
-    {producto:'copos-nieve', color:'Nº4', hex:'#FFFFFF', imagen:BLOB+'DABD9EBD-9B1E-4626-893A-AD48667A8BF2%20en%20taman%CC%83o%20mediano.jpeg?raw=true'},
-    {producto:'letras', color:'Rosa', hex:'#F6B9D2', imagen:''},
-    {producto:'letras', color:'Lavanda', hex:'#D6BFF0', imagen:''},
-    {producto:'letras', color:'Menta', hex:'#BCEBD9', imagen:''},
-    {producto:'letras', color:'Mantequilla', hex:'#FCE49B', imagen:''}
+  const COLORES = [
+    {producto:"comedero-personalizado-mascotas", color:"Azul", hex:"#4A7FC1", imagen:"images/comedero-mascota-azul.jpg"},
+    {producto:"comedero-personalizado-mascotas", color:"Rosa", hex:"#E88FB4", imagen:"images/comedero-mascota-rosa.jpg"},
+    {producto:"comedero-personalizado-mascotas", color:"Blanco y negro", hex:"#333333", imagen:"images/comedero-mascota-blanco-negro.jpg"},
+    {producto:"sello-lacre-iniciales", color:"Iniciales", hex:"#6B7280", imagen:"images/sello-lacre-iniciales.jpg"},
+    {producto:"sello-lacre-iniciales", color:"Letras A-Z", hex:"#9CA3AF", imagen:"images/sellos-lacre-letras.jpg"},
+    {producto:"copos-nieve", color:"Nº1", hex:"#FFFFFF", imagen:"https://github.com/CUBIKO3D/CUBIKO/blob/main/images/0AFF9056-3E22-4B98-95D2-30F4A103D1A8%20en%20taman%CC%83o%20mediano.jpeg?raw=true"},
+    {producto:"copos-nieve", color:"Nº2", hex:"#FFFFFF", imagen:"https://github.com/CUBIKO3D/CUBIKO/blob/main/images/4CF828A1-4B9B-4D8C-9903-D73A1047C8FA%20en%20taman%CC%83o%20mediano.jpeg?raw=true"},
+    {producto:"copos-nieve", color:"Nº3", hex:"#FFFFFF", imagen:"https://github.com/CUBIKO3D/CUBIKO/blob/main/images/CA9E126B-26D3-4393-8287-FF71F121809B%20en%20taman%CC%83o%20mediano.jpeg?raw=true"},
+    {producto:"copos-nieve", color:"Nº4", hex:"#FFFFFF", imagen:"https://github.com/CUBIKO3D/CUBIKO/blob/main/images/DABD9EBD-9B1E-4626-893A-AD48667A8BF2%20en%20taman%CC%83o%20mediano.jpeg?raw=true"},
+    {producto:"letras", color:"Rosa", hex:"#F6B9D2", imagen:""},
+    {producto:"letras", color:"Lavanda", hex:"#D6BFF0", imagen:""},
+    {producto:"letras", color:"Menta", hex:"#BCEBD9", imagen:""},
+    {producto:"letras", color:"Mantequilla", hex:"#FCE49B", imagen:""}
   ];
 
   /* ---------- Menú móvil ---------- */
@@ -1192,7 +1205,8 @@
     'comuniones':'Comuniones', 'cumpleanos':'Cumpleaños', 'aniversario':'Aniversario',
     'regalos-originales':'Regalos originales', 'decoracion-hogar':'Decoración hogar',
     'cocina':'Cocina', 'mascotas':'Mascotas', 'momentos-especiales':'Momentos especiales',
-    'letras-originales':'Letras originales', 'dia-madre':'Día de la madre', 'dia-padre':'Día del padre'
+    'letras-originales':'Letras originales', 'dia-madre':'Día de la madre', 'dia-padre':'Día del padre',
+    'juguetes':'Juguetes', 'organizacion':'Organización'
   };
   const TEMAS_REALES = Object.keys(TEMA_NOMBRES).filter(k => k !== 'todos');
 
@@ -1242,44 +1256,6 @@
   }
   function formatoEuro(n){
     return n.toLocaleString('es-ES', {minimumFractionDigits:2, maximumFractionDigits:2}) + '€';
-  }
-
-  /* ---------- Lector de CSV ---------- */
-  function parsearCSV(texto){
-    const filas = []; let fila = [], campo = '', comillas = false;
-    texto = texto.replace(/^\uFEFF/, '');
-    for(let i = 0; i < texto.length; i++){
-      const c = texto[i];
-      if(comillas){
-        if(c === '"'){
-          if(texto[i+1] === '"'){ campo += '"'; i++; } else comillas = false;
-        } else campo += c;
-      } else if(c === '"'){ comillas = true; }
-      else if(c === ','){ fila.push(campo); campo = ''; }
-      else if(c === '\n' || c === '\r'){
-        if(c === '\r' && texto[i+1] === '\n') i++;
-        fila.push(campo); campo = '';
-        if(fila.some(x => x.trim() !== '')) filas.push(fila);
-        fila = [];
-      } else campo += c;
-    }
-    fila.push(campo);
-    if(fila.some(x => x.trim() !== '')) filas.push(fila);
-    return filas;
-  }
-  function filasAObjetos(filas){
-    if(!filas.length) return [];
-    const cab = filas[0].map(claveCabecera);
-    return filas.slice(1).map(f => {
-      const o = {};
-      cab.forEach((k, i) => { o[k] = (f[i] || '').trim(); });
-      return o;
-    });
-  }
-  async function cargarCSV(url){
-    const r = await fetch(url, {cache:'no-store'});
-    if(!r.ok) throw new Error('No se pudo leer ' + url);
-    return filasAObjetos(parsearCSV(await r.text()));
   }
 
   /* ---------- Construcción del catálogo ---------- */
@@ -1336,10 +1312,11 @@
         ${swatches}
         <div class="info">
           ${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ''}
-          <h3>${esc(p.nombre)}</h3>
+          <h3><a href="productos/${p.id}.html">${esc(p.nombre)}</a></h3>
           <p>${esc(p.descripcion)}</p>
           <div class="fila">
             <span class="precio">${esc(p.precioLabel)}</span>
+            <a class="mini-btn" href="productos/${p.id}.html">Ver producto</a>
             <button class="mini-btn" data-add="${p.id}">Añadir 🛒</button>
           </div>
         </div>
@@ -1510,23 +1487,8 @@
   });
 
   /* ---------- Arranque ---------- */
-  (async function iniciar(){
-    try{
-      if(SHEET_PRODUCTOS_URL){
-        const [prods, cols] = await Promise.all([
-          cargarCSV(SHEET_PRODUCTOS_URL),
-          SHEET_COLORES_URL ? cargarCSV(SHEET_COLORES_URL) : Promise.resolve([])
-        ]);
-        catalogo = construirCatalogo(prods, cols);
-      } else {
-        catalogo = construirCatalogo(FALLBACK_PRODUCTOS, FALLBACK_COLORES);
-      }
-    } catch(err){
-      console.error(err);
-      catalogo = construirCatalogo(FALLBACK_PRODUCTOS, FALLBACK_COLORES);
-    }
-    pintarProductos();
-  })();
+  catalogo = construirCatalogo(PRODUCTOS, COLORES);
+  pintarProductos();
 </script>
 </body>
 </html>
