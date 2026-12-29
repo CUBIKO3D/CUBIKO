@@ -1480,7 +1480,7 @@
 
   checkoutBtn.addEventListener('click', () => {
     if(cart.length === 0) return;
-    let mensaje = '¡Hola CÚBIKO! 🎀 Quiero hacer este pedido:\n\n';
+    let mensaje = '¡Hola CÚBIKO! Quiero hacer este pedido:\n\n';
     cart.forEach(item => {
       const precioTexto = item.precio > 0
         ? `${formatoEuro(item.precio)} x ${item.qty} = ${formatoEuro(item.precio * item.qty)}`
