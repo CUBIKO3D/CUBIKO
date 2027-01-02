@@ -976,6 +976,7 @@
       <span>Total</span>
       <span id="cartTotal">0,00€</span>
     </div>
+    <button class="btn btn-primary checkout-btn" id="stripeBtn" disabled style="background:#635bff;color:#fff">💳 Pagar carrito con tarjeta o Bizum</button>
     <button class="btn btn-primary checkout-btn" id="checkoutBtn" disabled>Pedir carrito por WhatsApp</button>
     <p class="cart-note">Los productos "a consultar" se confirman por WhatsApp antes de cerrar el pedido.</p>
   </div>
@@ -1034,7 +1035,7 @@
     <p style="text-align:center;margin-top:24px;"><a href="https://wa.me/34639110097?text=%C2%A1Hola%20C%C3%9ABIKO!%20Quiero%20pedir%20un%20regalo%20de%20Reyes" target="_blank" rel="noopener" class="btn btn-primary">Pedir por WhatsApp</a></p>
   </div>
 </section>
-<section style="background:var(--white);"><div class="wrap"><div class="section-head"><span class="eyebrow">🏁 CUBIKO MARBLES</span><h2>¿Te gustan las carreras de canicas?</h2><p>Tenemos pista modular impresa en 3D, por piezas o en kit, como la del canal Only Marble Runs.</p><p style="text-align:center;margin-top:16px;"><a href="marbles/" class="btn btn-primary">Ver CUBIKO MARBLES →</a></p></div></div></section>
+<section style="background:var(--white);"><div class="wrap"><div class="section-head"><span class="eyebrow">🏁 CUBIKO MARBLES</span><h2>¿Te gustan las carreras de canicas?</h2><p>Tenemos pista modular impresa en 3D, por piezas o en kit, como la del canal Only Marble Runs.</p><p style="text-align:center;margin-top:16px;"><a href="marbles/" target="_blank" rel="noopener" class="btn btn-primary">Ver CUBIKO MARBLES →</a></p></div></div></section>
 <section id="productos">
   <div class="wrap">
     <div class="section-head">
@@ -1466,10 +1467,10 @@
     if(cart.length === 0){
       cartItemsEl.innerHTML = '<p class="cart-empty">Tu carrito está vacío.<br>Añade alguna pieza pastel 🎀</p>';
       cartTotalEl.textContent = formatoEuro(0);
-      checkoutBtn.disabled = true;
+      checkoutBtn.disabled = true; document.getElementById('stripeBtn').disabled=true;
       return;
     }
-    checkoutBtn.disabled = false;
+    checkoutBtn.disabled = false; document.getElementById('stripeBtn').disabled=cart.some(p=>p.precio===0);
     cartItemsEl.innerHTML = cart.map(item => `
       <div class="cart-item" data-clave="${esc(item.clave)}">
         <div class="cart-item-info">
@@ -1523,6 +1524,12 @@
     window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`, '_blank');
   });
 
+  document.getElementById('stripeBtn').addEventListener('click', async () => {
+    const btn=document.getElementById('stripeBtn'); btn.disabled=true; btn.textContent='Creando pago…';
+    try{const r=await fetch('https://cubiko-checkout.dany031290.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:cart.map(i=>({id:i.id,qty:i.qty,color:i.color?i.color.nombre:''}))})});
+    const d=await r.json(); if(d.url) location.href=d.url; else throw 0;}
+    catch(e){alert('No se pudo crear el pago. Pide por WhatsApp.'); btn.disabled=false; btn.textContent='💳 Pagar carrito con tarjeta o Bizum';}
+  });
   /* ---------- Arranque ---------- */
   catalogo = construirCatalogo(PRODUCTOS, COLORES);
   pintarProductos();
