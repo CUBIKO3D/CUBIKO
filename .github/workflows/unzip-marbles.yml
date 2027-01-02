@@ -11,19 +11,10 @@ jobs:
       - name: Descomprimir zip en raiz y hacer commit
         run: |
           set -e
-          unzip -l marbles-para-cubiko.zip
           unzip -o marbles-para-cubiko.zip
-          if [ ! -d marbles ]; then
-            for d in */; do
-              if [ -d "$d/marbles" ] && [ -f "$d/index.html" ]; then
-                cp -a "$d/." .
-                rm -rf "$d"
-                break
-              fi
-            done
-          fi
           rm -rf __MACOSX
-          find . -path ./.git -prune -o -name .DS_Store -type f -print -delete
+          rm -f .DS_Store
+          find marbles -name .DS_Store -type f -delete
           test -d marbles
           test -f marbles/index.html
           test -f index.html
